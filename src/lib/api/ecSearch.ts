@@ -1,6 +1,6 @@
 // Client for the backend's AP e-Encumbrance (IGRS) search.
 
-export const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:3001";
+export const API_URL = (import.meta.env.VITE_APP_BASE_URL as string | undefined) ?? "http://localhost:3001";
 
 export type EcSearchStep =
   | "opening"
@@ -108,7 +108,7 @@ async function streamTask<T>(
   let buffer = "";
   let result: ApiEnvelope | null = null;
 
-  for (;;) {
+  for (; ;) {
     const { value, done } = await reader.read();
     if (done) break;
     buffer += value;
